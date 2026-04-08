@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Team - Ojokheta Enterprises | Proud SunFi Partner</title>
+  <link rel="icon" href="./ojokheta-enterprises/4.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Cursor safety (from previous fixes) */
+    html, body {
+      cursor: default !important;
+    }
+    a, button, .btn, [role="button"] {
+      cursor: pointer !important;
+    }
+    @media (pointer: coarse) {
+      .cursor { display: none !important; }
+    }
+
+    /* Team-specific styles */
+    .team-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+      text-align: center;
+    }
+    .team-card:hover {
+      transform: translateY(-16px) scale(1.02);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      border-color: rgba(59,130,246,0.45);
+    }
+    .team-image {
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+    }
+    .team-content {
+      padding: 2.5rem;
+    }
+    .team-content h3 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .partnership-note {
+      text-align: center;
+      margin: 4rem auto;
+      max-width: 900px;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles container -->
+  <div id="particles-js" style="position:fixed; inset:0; z-index:-1; pointer-events:none;"></div>
+
+  <header id="header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img src="./solar/4.png" alt="Ojokheta Enterprises Logo">
+        Ojokheta Enterprises
+      </a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://www.snapchat.com/add/fake_donald" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+        <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero reveal">
+    <div class="container">
+      <h1>Meet Our Team</h1>
+      <p>Passionate experts delivering reliable, SunFi-financed solar solutions to homes and businesses across Nigeria — fast installs, flexible payments, zero power wahala.</p>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="project-grid">
+        <div class="project-card team-card">
+          <div class="project-image team-image" style="background-image:url('https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+          <div class="project-content team-content">
+            <h3>Nifemi Ojokheta</h3>
+            <p>Founder & CEO<br>Visionary entrepreneur leading renewable energy adoption in Oyo State and beyond, partnering with SunFi to make solar accessible and affordable for all Nigerians.</p>
+          </div>
+        </div>
+
+        <div class="project-card team-card">
+          <div class="project-image team-image" style="background-image:url('https://images.unsplash.com/photo-1556155099-490a1ba16284?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="project-content team-content">
+            <h3>Dr. Chinedu Eze</h3>
+            <p>Lead Solar Engineer<br>PhD in Renewable Energy; 12+ years designing & installing high-performance solar systems, ensuring SunFi customers get reliable, long-lasting power.</p>
+          </div>
+        </div>
+
+        <div class="project-card team-card">
+          <div class="project-image team-image" style="background-image:url('https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+          <div class="project-content team-content">
+            <h3>Aisha Ibrahim</h3>
+            <p>Sales & Customer Relations Manager<br>Guiding clients to the perfect SunFi-financed solar solution — flexible plans, quick setup, and exceptional support every step of the way.</p>
+          </div>
+        </div>
+
+        <div class="project-card team-card">
+          <div class="project-image team-image" style="background-image:url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="project-content team-content">
+            <h3>Olumide Adeyemi</h3>
+            <p>Installation Supervisor<br>Leading on-site teams for safe, professional solar panel & battery setups — delivering SunFi systems in days with top-tier quality.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="partnership-note">
+        Our team works hand-in-hand with SunFi's experts to bring you the best in clean energy financing and installation. Together, we're powering Nigeria sustainably.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Ojokheta Enterprises. Proud SunFi Partner — Reliable solar, flexible payments, nationwide impact.<br>
+        <a href="https://www.sunfi.co" target="_blank" style="color: var(--accent);">sunfi.co</a> | Powered by the sun, built with vision. E GO BE!!!</p>
+    </div>
+  </footer>
+
+  <!-- particles.js library & shared initialization -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+  <script src="particles-init.js" defer></script>
+
+  <script>
+    // Theme toggle
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    toggle.innerHTML = saved === 'light' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+    toggle.addEventListener('click', () => {
+      const curr = html.getAttribute('data-theme');
+      const next = curr === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      toggle.innerHTML = next === 'light' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.82;
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < trigger) el.classList.add('active');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

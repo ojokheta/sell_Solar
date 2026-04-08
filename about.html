@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Ojokheta Enterprises | Proud SunFi Partner</title>
+  <link rel="icon" href="./ojokheta-enterprises/4.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-light: #f8fafc;
+      --text: #e0f2fe;
+      --text-light: #0f172a;
+      --text-secondary: #94a3b8;
+      --accent: #3b82f6;
+      --accent-glow: #60a5fa;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-bg-light: rgba(255, 255, 255, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="light"] {
+      --bg: var(--bg-light);
+      --text: var(--text-light);
+      --text-secondary: #64748b;
+      --card-bg: var(--card-bg-light);
+      --border: var(--border-light);
+      --accent: #2563eb;
+      --accent-glow: #3b82f6;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .btn {
+      display: inline-block;
+      padding: 1.1rem 3rem;
+      background: var(--accent);
+      color: white;
+      border-radius: 9999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.35);
+    }
+    .btn:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 20px 40px rgba(59,130,246,0.5);
+    }
+
+    .partnership {
+      text-align: center;
+      margin: 5rem 0;
+      padding: 3rem;
+      background: rgba(59,130,246,0.1);
+      border-radius: 24px;
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+    .partnership h3 {
+      font-size: 2.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1.2s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles Background (same as index) -->
+  <div id="particles-js" style="position:fixed; inset:0; z-index:-1; pointer-events:none;"></div>
+
+  <header id="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="./solar/4.png" alt="Ojokheta Enterprises Logo">
+      Ojokheta Enterprises
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="https://www.snapchat.com/add/fake_donald" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+      <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </div>
+  </div>
+</header>
+
+  <section class="hero reveal">
+    <div class="container">
+      <h1>About Ojokheta Enterprises</h1>
+      <p>Proud Ibadan-based solar solutions provider, partnering with <strong>SunFi</strong> to deliver reliable, affordable clean energy across Nigeria — no more power wahala!</p>
+      <a href="products.html" class="btn">Explore SunFi-Powered Solutions</a>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Our Mission & Vision</h2>
+      <p style="max-width: 800px; margin: 0 auto 2.5rem; text-align: center; font-size: 1.25rem;">
+        <strong>Mission:</strong> To empower Nigerian homes, businesses, and communities with clean, dependable solar power — reducing costs, eliminating noisy generators, and protecting the environment through trusted partnerships like SunFi.<br><br>
+        <strong>Vision:</strong> To be the leading solar energy provider in Oyo State and expand nationwide, making sustainable, financed solar accessible to every Nigerian household and business.
+      </p>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container partnership">
+      <h2 class="section-title">Proud Partner of SunFi</h2>
+      <div class="partnership">
+        <h3>Simplifying & Scaling Clean Energy in Nigeria</h3>
+        <p>As a certified partner of SunFi (sunfi.co), we bring you the most trusted platform for accessing reliable solar systems with flexible financing. Enjoy lease-to-own or rental options, low upfront deposits (typically 30-35%), spread payments over 6-36 months, fast delivery & installation (a few days in many areas), and real savings on fuel and electricity bills.</p>
+        <p>SunFi's mission aligns perfectly with ours: Say goodbye to unreliable power and high costs — keep the lights on, protect your wallet, and unlock your potential with sustainable solar.</p>
+        <a href="https://www.sunfi.co" target="_blank" class="btn" style="margin-top: 1.5rem;">Learn More About SunFi →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Why Solar in Nigeria? (With SunFi)</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-bolt feature-icon"></i>
+          <h3>Frequent Power Outages</h3>
+          <p>Solar + SunFi financing gives true independence from grid failures and diesel expenses.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-sun feature-icon"></i>
+          <h3>Abundant Sunshine</h3>
+          <p>Nigeria gets 5–7 peak sun hours daily — ideal for efficient, long-lasting solar systems we install.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-coins feature-icon"></i>
+          <h3>Long-term Savings</h3>
+          <p>Break even quickly (often in months) with SunFi plans — then enjoy near-free power vs. rising generator costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Ojokheta Enterprises. Proud SunFi Partner — Delivering reliable solar across Nigeria. <a href="https://www.sunfi.co" target="_blank" style="color: var(--accent);">sunfi.co</a><br>Powered by the sun, built with vision. E GO BE!!!</p>
+    </div>
+  </footer>
+
+  <!-- particles.js library & shared initialization -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+  <script src="particles-init.js" defer></script>
+
+  <script>
+    // Theme toggle + Reveal animations + Year update
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    const saved = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    toggle.innerHTML = saved === 'light' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+    toggle.addEventListener('click', () => {
+      const curr = html.getAttribute('data-theme');
+      const next = curr === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      toggle.innerHTML = next === 'light' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.82;
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < trigger) el.classList.add('active');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

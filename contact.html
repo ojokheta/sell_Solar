@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact - Ojokheta Enterprises | Proud SunFi Partner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-light: #f8fafc;
+      --text: #e0f2fe;
+      --text-light: #0f172a;
+      --text-secondary: #94a3b8;
+      --accent: #3b82f6;          /* SunFi-inspired blue */
+      --accent-glow: #60a5fa;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-bg-light: rgba(255, 255, 255, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="light"] {
+      --bg: var(--bg-light);
+      --text: var(--text-light);
+      --text-secondary: #64748b;
+      --card-bg: var(--card-bg-light);
+      --border: var(--border-light);
+      --accent: #2563eb;
+      --accent-glow: #3b82f6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      padding: 14rem 0 10rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 6rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      margin: 0 0.5rem;
+      box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.5);
+      opacity: 0.95;
+    }
+
+    .section {
+      padding: 6rem 0 10rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      text-align: center;
+      margin-bottom: 3.5rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.9s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Contact-specific styles matching original aesthetic */
+    .contact-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-form-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 4rem;
+      transition: all 0.4s ease;
+    }
+
+    .contact-form-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border-color: rgba(59,130,246,0.3);
+    }
+
+    .contact-form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .intro-text {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .platform-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.4s ease;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border-color: rgba(59,130,246,0.3);
+    }
+
+    .platform-icon {
+      font-size: 3.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .platform-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .platform-card span {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    footer {
+      padding: 3.5rem 0 2.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+      }
+      .hero {
+        padding: 11rem 0 8rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 1.6rem;
+        text-align: center;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+    }
+
+    /* Styles for form message and spinner */
+    #formMessage {
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      display: none;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    #formMessage.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+      border: 1px solid #22c55e;
+    }
+
+    #formMessage.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+
+    #spinner {
+      border: 2px solid var(--text);
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles background container -->
+  <div id="particles-js" style="position:fixed; inset:0; z-index:-1; pointer-events:none;"></div>
+
+<header id="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="./solar/4.png" alt="Ojokheta Enterprises Logo">
+      Ojokheta Enterprises
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="https://www.snapchat.com/add/fake_donald" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+      <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero reveal">
+  <div class="container">
+    <h1 class="section-title">Get in Touch for SunFi-Powered Solar</h1>
+    <p>Reach out for partnerships, solar installations, financing inquiries via SunFi, or any questions. We're here to help you keep the lights on!</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="container contact-wrapper">
+
+    <!-- Classic Contact Form -->
+    <div class="contact-form-card reveal">
+      <h2>Send us an Email</h2>
+      <p class="intro-text">
+        Best for detailed messages, SunFi financing proposals, solar quotes, or formal inquiries.<br>
+        Your message will be sent to <strong>nifemiojokheta@gmail.com</strong>
+      </p>
+
+      <div id="formMessage"></div>
+
+      <form id="contactForm" action="https://formspree.io/f/xdalyogo" method="POST" class="contact-form">
+        <div class="form-group">
+          <input type="text" name="name" id="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="form-group">
+          <input type="email" name="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="form-group">
+          <input type="text" name="subject" id="subject" placeholder="Subject (e.g., SunFi Solar Quote)">
+        </div>
+
+        <div class="form-group">
+          <textarea name="message" id="message" rows="6" placeholder="Your Message (Tell us about your solar needs or SunFi questions)" required></textarea>
+        </div>
+
+        <input type="hidden" name="_subject" value="New message from Ojokheta Enterprises website">
+
+        <button type="submit" id="submitBtn" class="btn">
+          <span id="btnText">Send Message</span>
+          <span id="spinner" style="display:none;"></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Quick DM Options -->
+    <h2 class="section-title" style="margin: 5rem 0 1.5rem;">...or send a quick DM</h2>
+    <p class="intro-text" style="text-align: center; margin-bottom: 3rem;">
+      Choose your preferred platform — we usually reply fastest on WhatsApp and Instagram. Ask about SunFi financing!
+    </p>
+
+    <div class="platform-grid">
+
+      <a href="https://wa.me/2349139151942?text=Hello%20Ojokheta%20Enterprises!%20Interested%20in%20SunFi%20solar." target="_blank" class="platform-card">
+        <div class="platform-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>WhatsApp</h3>
+        <span>+234 913 915 1942</span>
+      </a>
+
+      <a href="https://www.instagram.com/don_ojokkk" target="_blank" class="platform-card">
+        <div class="platform-icon"><i class="fab fa-instagram"></i></div>
+        <h3>Instagram DM</h3>
+        <span>@don_ojokkk</span>
+      </a>
+
+      <a href="https://x.com/NOjokheta55289" target="_blank" class="platform-card">
+        <div class="platform-icon"><i class="fab fa-x-twitter"></i></div>
+        <h3>X / Twitter DM</h3>
+        <span>@Ojok_heta</span>
+      </a>
+
+      <a href="https://www.snapchat.com/add/fake_donald" target="_blank" class="platform-card">
+        <div class="platform-icon"><i class="fab fa-snapchat-ghost"></i></div>
+        <h3>Snapchat</h3>
+        <span>OJOKHETA</span>
+      </a>
+
+      <a href="https://www.tiktok.com/@donald_ojokheta" target="_blank" class="platform-card">
+        <div class="platform-icon"><i class="fab fa-tiktok"></i></div>
+        <h3>TikTok DM</h3>
+        <span>@donald_ojokheta</span>
+      </a>
+
+      <a href="mailto:thesecondojokheta@gmail.com?subject=Business%20Inquiry%20-%20Ojokheta%20Enterprises" class="platform-card">
+        <div class="platform-icon"><i class="fas fa-envelope"></i></div>
+        <h3>Email (alternative)</h3>
+        <span>thesecondojokheta@gmail.com</span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Ojokheta Enterprises. Proud SunFi Partner — Flexible solar financing & installations. <a href="https://www.sunfi.co" target="_blank" style="color: var(--accent);">sunfi.co</a><br>Built with vision, We rise by lifting others.</p>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  html.setAttribute('data-theme', savedTheme);
+  toggle.innerHTML = savedTheme === 'light' 
+    ? '<i class="fas fa-sun"></i>' 
+    : '<i class="fas fa-moon"></i>';
+
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    
+    toggle.innerHTML = next === 'light' 
+      ? '<i class="fas fa-sun"></i>' 
+      : '<i class="fas fa-moon"></i>';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealOnScroll = () => {
+    const trigger = window.innerHeight * 0.82;
+    reveals.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < trigger) el.classList.add('active');
+    });
+  };
+
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+
+  // Form submission with Formspree and feedback
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('spinner');
+    const msgBox = document.getElementById('formMessage');
+
+    btnText.style.display = 'none';
+    spinner.style.display = 'inline-block';
+    btn.disabled = true;
+    msgBox.style.display = 'none';
+
+    try {
+      const response = await fetch(this.action, {
+        method: 'POST',
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        msgBox.textContent = 'Thank you! Your message has been sent successfully.';
+        msgBox.className = 'success';
+        msgBox.style.display = 'block';
+        this.reset();
+      } else {
+        msgBox.textContent = 'Sorry, something went wrong. Please try again or use WhatsApp.';
+        msgBox.className = 'error';
+        msgBox.style.display = 'block';
+      }
+    } catch (err) {
+      msgBox.textContent = 'Network error. Please check your connection.';
+      msgBox.className = 'error';
+      msgBox.style.display = 'block';
+    }
+
+    btnText.style.display = 'inline';
+    spinner.style.display = 'none';
+    btn.disabled = false;
+  });
+</script>
+
+<!-- particles.js library & shared init -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+<script src="particles-init.js" defer></script>
+
+</body>
+</html>

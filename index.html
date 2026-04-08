@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ojokheta Enterprises - Solar Powered Solutions | Powered by SunFi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-light: #f8fafc;
+      --text: #e0f2fe;
+      --text-light: #0f172a;
+      --text-secondary: #94a3b8;
+      --accent: #3b82f6;
+      --accent-glow: #60a5fa;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-bg-light: rgba(255, 255, 255, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="light"] {
+      --bg: var(--bg-light);
+      --text: var(--text-light);
+      --text-secondary: #64748b;
+      --card-bg: var(--card-bg-light);
+      --border: var(--border-light);
+      --accent: #2563eb;
+      --accent-glow: #3b82f6;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+
+    header {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      background:rgba(15,23,42,0.92); backdrop-filter:blur(16px) saturate(180%);
+      border-bottom:1px solid var(--border); transition:all 0.3s;
+    }
+
+    [data-theme="light"] header { background:rgba(248,250,252,0.95); }
+
+    .nav { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 0; }
+    .logo {
+      display:flex; align-items:center; gap:1rem;
+      font-family:'Playfair Display',serif; font-size:2.1rem; font-weight:800;
+      background:linear-gradient(90deg,var(--accent),var(--accent-glow));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-decoration:none; transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .logo img { height:48px; transition:all 0.4s; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+    .logo:hover { transform:translateY(-3px) scale(1.04); }
+    .logo:hover img { transform:scale(1.15) rotate(6deg); filter:drop-shadow(0 12px 24px rgba(59,130,246,0.35)); }
+
+    .nav-links { display:flex; gap:3rem; list-style:none; }
+    .nav-links a {
+      color:var(--text-secondary); text-decoration:none; font-weight:600;
+      position:relative; transition:color 0.3s; padding-bottom:0.4rem;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; width:0; height:3px; bottom:0; left:0;
+      background:linear-gradient(90deg,var(--accent),var(--accent-glow));
+      transition:width 0.4s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+
+    .nav-actions { display:flex; align-items:center; gap:1.8rem; }
+    .nav-actions a, .nav-actions button {
+      color:var(--text-secondary); font-size:1.5rem; background:none; border:none; cursor:pointer;
+      transition:all 0.3s;
+    }
+    .nav-actions a:hover, .nav-actions button:hover { color:var(--accent); transform:scale(1.15); }
+
+    .hero {
+      padding:18rem 0 12rem; text-align:center;
+      background: linear-gradient(rgba(15,23,42,0.65), rgba(15,23,42,0.75)),
+                  url('./solar/installation.jfif') center/cover no-repeat fixed;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif; font-size:clamp(4rem,10vw,8rem);
+      margin-bottom:1.8rem; line-height:1.05;
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow), #a5b4fc, var(--accent-glow), var(--accent));
+      background-size: 200% 200%;
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation: gradientFlow 8s ease infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero p { font-size:1.5rem; color:var(--text-secondary); max-width:860px; margin:0 auto 3rem; font-weight:300; }
+
+    .btn {
+      display:inline-block; padding:1.1rem 3rem; background:var(--accent); color:white;
+      border-radius:9999px; font-weight:700; text-decoration:none;
+      transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow:0 6px 20px rgba(59,130,246,0.35);
+    }
+    .btn:hover { transform:translateY(-6px) scale(1.04); box-shadow:0 20px 40px rgba(59,130,246,0.5); }
+
+    .section { padding:10rem 0; }
+    .section-title {
+      font-family:'Playfair Display',serif; font-size:clamp(3rem,8vw,5.5rem);
+      text-align:center; margin-bottom:5rem;
+      background:linear-gradient(90deg,var(--accent),var(--accent-glow));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+
+    .feature-grid, .testimonials-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+      gap:3rem; max-width:1200px; margin:0 auto;
+    }
+
+    .feature-card, .testimonial-card {
+      background:var(--card-bg); backdrop-filter:blur(16px) saturate(180%);
+      border:1px solid var(--border); border-radius:20px; overflow:hidden;
+      transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1); padding:2.5rem; text-align:center;
+    }
+    .feature-card:hover, .testimonial-card:hover {
+      transform:translateY(-16px) scale(1.02); box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+      border-color:rgba(59,130,246,0.45);
+    }
+
+    .feature-icon { font-size:4rem; margin-bottom:1.5rem; color:var(--accent); }
+    .feature-card h3, .testimonial-card h4 { font-size:1.9rem; margin-bottom:0.8rem; }
+    .testimonial-card p { font-size:1.1rem; color:var(--text-secondary); font-style:italic; }
+
+    .badges { display:flex; flex-wrap:wrap; justify-content:center; gap:2.5rem; margin:4rem auto; max-width:1000px; }
+    .badge { width:160px; height:auto; opacity:0.92; transition:opacity 0.4s, transform 0.4s; }
+    .badge:hover { opacity:1; transform:scale(1.1); }
+
+    .partnership { text-align:center; margin:5rem 0; padding:3rem; background:rgba(59,130,246,0.1); border-radius:24px; border:1px solid rgba(59,130,246,0.2); }
+    .partnership h3 { font-size:2.4rem; margin-bottom:1.2rem; }
+
+    .reveal { opacity:0; transform:translateY(60px); transition:all 1.2s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.active { opacity:1; transform:translateY(0); }
+
+    footer {
+      padding:5rem 0 3rem; text-align:center; color:var(--text-secondary);
+      border-top:1px solid var(--border); font-size:1rem;
+    }
+    footer a { color:var(--accent); text-decoration:none; transition:color 0.3s; }
+    footer a:hover { color:var(--accent-glow); }
+
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @media (max-width:1024px) { .hero { padding:14rem 0 10rem; } .section { padding:8rem 0; } }
+    @media (max-width:768px) { .nav { flex-wrap:wrap; gap:1.8rem; justify-content:center; } .hero { padding:12rem 0 8rem; } }
+    @media (max-width:640px) {
+      .nav { flex-direction:column; gap:2rem; text-align:center; }
+      .nav-links { flex-direction:column; gap:1.6rem; }
+      .hero h1 { font-size:clamp(3.5rem,12vw,6rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles Background -->
+  <div id="particles-js"></div>
+
+  <header id="header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img src="./solar/4.png" alt="Ojokheta Enterprises Logo">
+        Ojokheta Enterprises
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://www.snapchat.com/add/fake_donald" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-snapchat-ghost"></i>
+        </a>
+        <button id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero reveal">
+    <div class="container">
+      <h1>Get Solar Today & Keep the Lights On</h1>
+      <p>Partnered with <strong>SunFi</strong> — Start your solar journey with flexible payments, low upfront cost, and installation in just a few days. Say goodbye to noisy generators and high fuel bills.</p>
+      <a href="products.html" class="btn">Get Started with SunFi Financing</a>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Proud SunFi Partner</h2>
+      
+      <div class="partnership">
+        <h3>Trusted Solar Financing by SunFi</h3>
+        <p>As a certified partner of SunFi (sunfi.co), we bring you affordable lease-to-own & rental solar systems. Enjoy 30-35% upfront deposit, spread the rest over 6-36 months, quick delivery (3-5 days in Lagos), and quality installations. Join thousands enjoying reliable power and big savings.</p>
+        <a href="https://www.sunfi.co" target="_blank" class="btn" style="margin-top:1.5rem;">Visit SunFi →</a>
+      </div>
+
+      <h3 style="text-align:center; margin:4rem 0 2rem; font-size:1.8rem;">Honourable Recognitions</h3>
+      <div class="badges">
+        <img class="badge" src="https://via.placeholder.com/140x140/3b82f6/fff?text=Ashden+Finalist" alt="Ashden 2024 Finalists">
+        <img class="badge" src="https://via.placeholder.com/140x140/3b82f6/fff?text=Winner+Clean+Tech" alt="Winner Clean Tech Innovation">
+        <img class="badge" src="https://via.placeholder.com/140x140/3b82f6/fff?text=Norrsken+100" alt="Norrsken 100 Most Promising">
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Trusted by Our Customers</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>"I got my mum a 3.5kVA inverter... The flexibility of spreading out payments made this purchase manageable. So many thanks to SunFi!"</p>
+          <h4>Shina Arogundade</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>"Significant reduction in electricity bills... removal of noisy generators has brought peace and quiet. A win-win for my wallet and sanity."</p>
+          <h4>Peter Otabor</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>"I can't even remember when I last used my generator... enjoying solar for a while now thanks to SunFi."</p>
+          <h4>Aniekan Udoh</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Why Choose Ojokheta + SunFi</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-solar-panel feature-icon"></i>
+          <h3>Flexible Financing</h3>
+          <p>Low upfront deposit + spread payments over months with SunFi — no interest stress.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-truck-fast feature-icon"></i>
+          <h3>Fast Installation</h3>
+          <p>Get your system delivered and installed in just a few days (faster in Lagos).</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-piggy-bank feature-icon"></i>
+          <h3>Big Savings</h3>
+          <p>Break even quickly — save hundreds of thousands vs. generator spending.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Ojokheta Enterprises. Proud SunFi Partner — Powering Nigeria with clean, affordable solar. <a href="https://www.sunfi.co" target="_blank" style="color:var(--accent);">sunfi.co</a><br>Built with vision, E GO BE!!!</p>
+    </div>
+  </footer>
+
+  <!-- particles.js library & shared initialization -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+  <script src="particles-init.js" defer></script>
+
+  <script>
+    // Theme toggle + scroll reveal
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    toggle.innerHTML = savedTheme === 'light' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      toggle.innerHTML = next === 'light' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.82;
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) el.classList.add('active');
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // run immediately
+  </script>
+
+</body>
+</html>
